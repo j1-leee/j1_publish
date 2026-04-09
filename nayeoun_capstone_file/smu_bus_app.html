@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <!-- Kakao Map API -->
-    <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=1f68b7dcc97195d582cf4f196fd18c8d&libraries=services"></script>
+    <script type="text/javascript" src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=1f68b7dcc97195d582cf4f196fd18c8d&libraries=services&autoload=false"></script>
 </head>
 <body>
     <div id="app">
@@ -20,6 +20,7 @@
         <div class="ui-container">
             <!-- Search & Weather Bar -->
             <header class="glass-panel main-header">
+                <button class="back-btn hidden" id="global-back-btn">←</button>
                 <div class="search-box">
                     <span class="search-icon">🔍</span>
                     <input type="text" id="destination-input" placeholder="어디로 갈까요?">
@@ -34,7 +35,6 @@
             <div class="quick-actions">
                 <button class="action-btn glass-panel active" data-type="all">전체</button>
                 <button class="action-btn glass-panel" data-type="shuttle">셔틀버스</button>
-                <button class="action-btn glass-panel" data-type="favorite">즐겨찾기</button>
                 <button class="action-btn glass-panel" id="report-btn">제보하기</button>
             </div>
 
@@ -54,7 +54,9 @@
         <div id="modal-container" class="hidden">
             <div class="modal glass-panel">
                 <div id="modal-content"></div>
-                <button class="close-modal-btn">닫기</button>
+                <div class="modal-footer" style="margin-top:20px; text-align:right;">
+                    <button class="close-modal-btn action-btn glass-panel">닫기</button>
+                </div>
             </div>
         </div>
     </div>
