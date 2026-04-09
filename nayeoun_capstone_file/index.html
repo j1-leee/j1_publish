@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nayeon Capstone - Smart Bus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Kakao Map API -->
+    <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=1f68b7dcc97195d582cf4f196fd18c8d&libraries=services"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Full Screen Map -->
+        <div id="map"></div>
+
+        <!-- Floating UI Layer -->
+        <div class="ui-container">
+            <!-- Search & Weather Bar -->
+            <header class="glass-panel main-header">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="destination-input" placeholder="어디로 갈까요?">
+                </div>
+                <div class="weather-widget">
+                    <span class="temp">22°C</span>
+                    <span class="condition">맑음</span>
+                </div>
+            </header>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="action-btn glass-panel active" data-type="all">전체</button>
+                <button class="action-btn glass-panel" data-type="shuttle">셔틀버스</button>
+                <button class="action-btn glass-panel" data-type="favorite">즐겨찾기</button>
+                <button class="action-btn glass-panel" id="report-btn">제보하기</button>
+            </div>
+
+            <!-- Content Area (Initially empty) -->
+            <main id="main-content" class="bottom-sheet">
+                <div class="handle"></div>
+                <div class="sheet-content">
+                    <div class="initial-message">
+                        <h3>최적의 경로를 추천해 드려요</h3>
+                        <p>목적지를 입력하여 실시간 잔여석과 혼잡도를 확인하세요.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Modals -->
+        <div id="modal-container" class="hidden">
+            <div class="modal glass-panel">
+                <div id="modal-content"></div>
+                <button class="close-modal-btn">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
